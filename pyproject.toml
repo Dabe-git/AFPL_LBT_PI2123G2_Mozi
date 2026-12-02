@@ -8,7 +8,7 @@ source = ["."]
 omit = ["tests/*", ".venv/*", "venv/*"]
 
 [tool.coverage.report]
-# fail_under = 75
+fail_under = 75
 
 [tool.ruff]
 line-length = 88
