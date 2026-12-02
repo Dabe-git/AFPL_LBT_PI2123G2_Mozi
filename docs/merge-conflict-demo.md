@@ -1,3 +1,3 @@
 # Merge conflict demó
 
-Csapat motto: Absolute cinema
+Csapat motto: B ág átírva
