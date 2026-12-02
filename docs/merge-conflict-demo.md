@@ -1,3 +1,2 @@
 # Merge conflict demó
-
-Csapat motto: Átírtam valamire 
+Csapat motto: B ág átírva, és az A ág is átírta valamire
