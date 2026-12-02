@@ -1,0 +1,37 @@
+name: Release
+
+# Automatikus release, amikor a main-re merge-ölt kód sikeresen átment a Build workflow-n.
+on:
+  workflow_run:
+    workflows: ["Build"]
+    types: [completed]
+    branches: [main]
+
+# Egyszerre csak egy release-futás, hogy ne ütközzenek a címkék
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Automatikus release
+    # Csak sikeres Build után, és csak push-ra (ne PR-ra)
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Release létrehozása
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          TAG="v1.0.${RUN_NUMBER}"
+          gh release create "$TAG" \
+            --target "$SHA" \
+            --title "Release $TAG" \
+            --generate-notes
