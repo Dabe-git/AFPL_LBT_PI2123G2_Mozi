@@ -8,7 +8,7 @@ import React, { useState, useEffect, useMemo } from "react";
  */
 
 const DAYS = [
-  "Összes nap",
+  "Összes nap", 
   "Hétfő",
   "Kedd",
   "Szerda",
